@@ -49,10 +49,7 @@ function Home() {
           <h1 className="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Cleaner public toilets, maintained together.
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-slate-700">
-            CleanConnect connects citizens, maintenance staff and administrators: find a toilet,
-            report problems, and follow each issue until a fix is verified.
-          </p>
+          
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/toilets" className="btn btn-primary">

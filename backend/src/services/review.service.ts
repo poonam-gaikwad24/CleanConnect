@@ -1,6 +1,7 @@
 import { Review, Role } from '@prisma/client';
 import { prisma } from '../config/db';
 import { AppError } from '../utils/AppError';
+import { canDeleteReview } from '../utils/reviewPermissions';
 import { ReviewInput } from '../validators/review.validators';
 import { getToiletById } from './toilet.service';
 
@@ -151,16 +152,14 @@ export async function updateReview(
   return toPublicReview(updated);
 }
 
-// Owner OR admin — the one place Module 8 allows acting on someone
-// else's review, for basic moderation (per spec: "ADMIN can delete
-// inappropriate reviews").
+// CITIZEN may delete only their own review; ADMIN may delete any review
+// (basic moderation, per the Module 8 spec); STAFF may never delete
+// reviews. The rule lives in utils/reviewPermissions.ts so it is
+// unit-tested on its own.
 export async function deleteReview(id: string, requester: ReviewRequester): Promise<void> {
   const review = await getReviewOrThrow(id);
 
-  const isOwner = review.userId === requester.id;
-  const isAdmin = requester.role === Role.ADMIN;
-
-  if (!isOwner && !isAdmin) {
+  if (!canDeleteReview(requester, review.userId)) {
     throw new AppError('You do not have permission to delete this review', 403);
   }
 

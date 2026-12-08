@@ -172,7 +172,7 @@ function FactorRow({ factor }: { factor: HealthFactor }) {
           style={{ width: `${width}%` }}
         />
       </div>
-      <p className="mt-1.5 text-slate-600">{factor.detail}</p>
+      <p className="mt-1.5 text-sm text-slate-600">{factor.detail}</p>
     </li>
   );
 }
@@ -256,7 +256,7 @@ function HealthBody({ health }: { health: ToiletHealth }) {
       <ScoreBar score={score} tone={LABEL_TONE[label]} />
 
       <p className="mt-3 text-sm text-slate-600">
-        Estimated condition based on citizen reviews, complaints, and verified maintenance records.
+        Estimated condition based on citizen  feedback and maintenance records.
       </p>
 
       {insight && (
@@ -277,25 +277,13 @@ function HealthBody({ health }: { health: ToiletHealth }) {
             <FactorRow key={factor.key} factor={factor} />
           ))}
         </ul>
-        {health.notes.length > 0 && (
-          <div className="mt-4 border-t border-slate-200 pt-3">
-            <p className="font-medium text-slate-800">Notes</p>
-            <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-600">
-              {health.notes.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        
       </Disclosure>
 
-      <Disclosure title="How is this calculated?">
-        <Methodology factors={health.factors} />
-      </Disclosure>
+      
 
       <p className="mt-4 text-xs text-slate-600">
-        This is an estimate based on available records, not a physical inspection, and may not
-        reflect current conditions.
+        This is an estimated score, not a physical inspection.
       </p>
     </div>
   );
@@ -359,13 +347,13 @@ export function ToiletHealthBadge(props: HealthBadgeState) {
   }
 
   if (props.state === 'error') {
-    return <span className="text-xs text-slate-600">Health score unavailable</span>;
+    return <span className="text-sm text-slate-600">Health score unavailable</span>;
   }
 
   const { score, label, confidence } = props.summary;
 
   if (score === null || label === null) {
-    return <span className="text-xs text-slate-500">Health score: not enough data</span>;
+    return <span className="text-sm text-slate-600">Health score: not enough data</span>;
   }
 
   return (

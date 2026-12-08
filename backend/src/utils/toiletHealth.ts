@@ -255,9 +255,7 @@ function computeExperience(reviewCount: number, averageRating: number | null): E
     tenths: toTenths(MAX_EXPERIENCE * ((adjusted - 1) / 4)),
     adjusted,
     trust: trustFromRating(adjusted),
-    detail:
-      `Average ${avg.toFixed(1)}★ from ${plural(reviewCount, 'review')}.` +
-      (reviewCount < 10 ? ' With few reviews, the average is weighted toward neutral.' : ''),
+   detail: `Average ${avg.toFixed(1)}★ from ${plural(reviewCount, 'review')}.`,
   };
 }
 
@@ -352,11 +350,7 @@ function computeVerifiedBonus(
 
   return {
     tenths: toTenths(raw * multiplier),
-    detail:
-      `${plural(verifiedFixes, 'complaint')} resolved and verified by an admin.` +
-      (multiplier < 1
-        ? ` Counted at ${Math.round(multiplier * 100)}% because ${reasons.join(' and ')}.`
-        : ''),
+    detail: `${plural(verifiedFixes, 'complaint')} resolved and verified by an admin.`,
   };
 }
 

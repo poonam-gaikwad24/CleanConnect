@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from '../components/ProtectedRoute';
 import AdminComplaints from '../pages/AdminComplaints';
+import AdminDashboard from '../pages/AdminDashboard';
 import AdminStaff from '../pages/AdminStaff';
 import AdminTaskDetails from '../pages/AdminTaskDetails';
 import AdminToiletCreate from '../pages/AdminToiletCreate';
@@ -57,6 +58,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <ComplaintDetails />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute role="ADMIN">
+            <AdminDashboard />
           </ProtectedRoute>
         }
       />

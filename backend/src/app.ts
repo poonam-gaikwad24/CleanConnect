@@ -9,6 +9,7 @@ import complaintRoutes from './routes/complaint.routes';
 import maintenanceTaskRoutes from './routes/maintenanceTask.routes';
 import reviewRoutes from './routes/review.routes';
 import staffRoutes from './routes/staff.routes';
+import dashboardRoutes from './routes/dashboard.routes';
 import testRoutes from './routes/test.routes';
 import toiletRoutes from './routes/toilet.routes';
 import toiletRequestRoutes from './routes/toiletRequest.routes';
@@ -42,6 +43,7 @@ app.use('/api/complaints', complaintRoutes);
 app.use('/api/toilet-requests', toiletRequestRoutes);
 app.use('/api/maintenance-tasks', maintenanceTaskRoutes);
 app.use('/api/admin/staff', staffRoutes);
+app.use('/api/admin/dashboard', dashboardRoutes);
 app.use('/api/reviews', reviewRoutes);
 
 // TEMPORARY: remove this mount once RBAC has been manually verified.

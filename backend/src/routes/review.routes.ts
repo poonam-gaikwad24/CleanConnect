@@ -31,7 +31,14 @@ router.post(
 // depends on the specific review's userId, not just role.
 router.put('/:id', authenticate, validate(reviewSchema), reviewController.update);
 
-// Owner or ADMIN — also enforced inside review.service.ts.
-router.delete('/:id', authenticate, reviewController.remove);
+// CITIZEN (own review only) or ADMIN (any review). STAFF is rejected here
+// at the route level, and review.service.ts re-checks the exact rule via
+// utils/reviewPermissions.ts since "own review" depends on the row.
+router.delete(
+  '/:id',
+  authenticate,
+  authorize(Role.CITIZEN, Role.ADMIN),
+  reviewController.remove
+);
 
 export default router;

@@ -20,7 +20,7 @@ function DetailItem({ label, children }: { label: string; children: ReactNode })
   return (
     <div>
       <dt className="text-xs font-medium uppercase tracking-wide text-slate-600">{label}</dt>
-      <dd className="mt-0.5 text-sm text-slate-900">{children}</dd>
+      <dd className="mt-1 text-base font-medium text-base-900">{children}</dd>
     </div>
   );
 }
@@ -85,9 +85,7 @@ function ToiletDetailsLayout({ toilet, role, healthCard, reviews }: ToiletDetail
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
                 <p className="mt-2 text-xs text-slate-600">
-                  The Google Maps link opens a search near this registered address. This is an
-                  independent Google Maps search, not a confirmed exact match to CleanConnect's
-                  record.
+                  View this toilet's location on Google Maps
                 </p>
               </div>
             </SectionCard>
@@ -96,8 +94,7 @@ function ToiletDetailsLayout({ toilet, role, healthCard, reviews }: ToiletDetail
           <div className="order-3">
             <SectionCard title="Report an Issue" headingId="toilet-report-heading">
               <p className="text-sm text-slate-700">
-                Noticed a problem here, such as no water, broken fixtures or poor cleanliness?
-                Report it so maintenance staff can act on it.
+                	Report problems with cleanliness, water supply or broken facilities.
               </p>
 
               {role === 'CITIZEN' && (

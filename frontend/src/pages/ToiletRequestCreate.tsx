@@ -95,7 +95,9 @@ function ToiletRequestCreate() {
     <PageContainer size="narrow">
       <PageHeader
         title="Request Toilet Registration"
-        subtitle="Can't find a toilet in our list? Tell us where it is and an admin will verify and register it. This does not create an official CleanConnect record directly — every request is reviewed first."
+        subtitle="Can't find a toilet in our list? Submit its location and details.
+         Our admin team will review your request before adding it to CleanConnect."
+         
       />
 
       <form onSubmit={handleSubmit} className="space-y-6">

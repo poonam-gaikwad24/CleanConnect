@@ -23,6 +23,7 @@ const BY_ROLE: Record<Role, NavItem[]> = {
   STAFF: [TOILETS, { to: '/staff/tasks', label: 'My Tasks' }],
   ADMIN: [
     TOILETS,
+    { to: '/admin/dashboard', label: 'Dashboard' },
     { to: '/admin/complaints', label: 'Complaints' },
     { to: '/admin/toilet-requests', label: 'Toilet Requests' },
     { to: '/admin/toilets', label: 'Manage Toilets' },
